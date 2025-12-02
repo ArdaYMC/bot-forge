@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BotForge - AI Asistan Oluşturucu
 
-## Getting Started
+BotForge, kullanıcıların kendi özelleştirilmiş yapay zeka asistanlarını oluşturmasına, yapılandırmasına ve sohbet etmesine olanak tanıyan modern bir web uygulamasıdır. Google Gemini modellerini kullanır ve gelişmiş RAG (Retrieval-Augmented Generation) özellikleri sunar.
 
-First, run the development server:
+![BotForge Screenshot](/public/screenshot.png)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Özellikler
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+-   **Özelleştirilebilir Botlar:** Botun ismini, rolünü, tonunu ve modelini (Gemini 2.5 Flash, Pro vb.) ayarlayın.
+-   **Gelişmiş RAG (Bilgi Tabanı):** PDF, DOCX veya TXT dosyaları yükleyerek botunuzun kendi verileriniz üzerinden cevap vermesini sağlayın.
+-   **Vektör Arama:** Supabase pgvector ile güçlendirilmiş semantik arama.
+-   **Çoklu Sohbet Oturumları:** Farklı konular için ayrı sohbet geçmişleri oluşturun ve yönetin.
+-   **Google Kimlik Doğrulama:** Güvenli giriş ve kullanıcı yönetimi.
+-   **Modern Arayüz:** Shadcn/ui ve Tailwind CSS ile oluşturulmuş şık ve duyarlı tasarım.
+-   **Koyu/Açık Mod:** Tercihinize göre tema seçimi.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Teknolojiler
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+-   **Frontend:** Next.js 15 (App Router), React, Tailwind CSS, Shadcn/ui
+-   **Backend:** Supabase (Auth, Database, Vector), Next.js API Routes
+-   **AI:** Google Generative AI SDK (Gemini), Vercel AI SDK
 
-## Learn More
+## Kurulum
 
-To learn more about Next.js, take a look at the following resources:
+1.  **Projeyi Klonlayın:**
+    ```bash
+    git clone https://github.com/kullaniciadi/bot-forge.git
+    cd bot-forge
+    ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2.  **Bağımlılıkları Yükleyin:**
+    ```bash
+    npm install
+    ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3.  **Çevresel Değişkenleri Ayarlayın:**
+    `.env.local` dosyası oluşturun ve aşağıdaki değerleri ekleyin:
+    ```env
+    NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+    GOOGLE_GENERATIVE_AI_API_KEY=your_gemini_api_key
+    ```
 
-## Deploy on Vercel
+4.  **Supabase Kurulumu:**
+    Supabase projenizde SQL Editor'ü açın ve `supabase/schema.sql`, `supabase/rag_setup.sql` ve `supabase/sessions_setup.sql` dosyalarındaki sorguları sırasıyla çalıştırın.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5.  **Uygulamayı Başlatın:**
+    ```bash
+    npm run dev
+    ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Dağıtım (Vercel)
+
+Bu proje Vercel üzerinde çalışmak üzere optimize edilmiştir.
+
+1.  Projeyi GitHub'a yükleyin.
+2.  Vercel'de yeni bir proje oluşturun ve GitHub reponuzu bağlayın.
+3.  Çevresel değişkenleri (Environment Variables) Vercel paneline ekleyin.
+4.  "Deploy" butonuna basın.
+
+## Lisans
+
+MIT
